@@ -1,0 +1,46 @@
+name: EthansLedgerIOS
+options:
+  bundleIdPrefix: com.ethan
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    PRODUCT_NAME: "EthansLedger"
+    INFOPLIST_KEY_CFBundleDisplayName: "Ethan's记账本"
+
+targets:
+  EthansLedgerIOS:
+    type: application
+    platform: iOS
+    sources:
+      - path: EthansLedgerIOS
+    info:
+      path: EthansLedgerIOS/Info.plist
+      properties:
+        CFBundleDisplayName: "Ethan's记账本"
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ethan.ledger.ios
+        GENERATE_INFOPLIST_FILE: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+
+  EthansLedgerIOSTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: EthansLedgerIOSTests
+    dependencies:
+      - target: EthansLedgerIOS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ethan.ledger.ios.tests
+        GENERATE_INFOPLIST_FILE: YES
